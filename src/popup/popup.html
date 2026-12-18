@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YouTube Pitch &amp; Speed HQ</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div id="app" class="app">
+    <header class="header">
+      <div class="title-group">
+        <span class="dot" id="status-dot"></span>
+        <h1>Pitch &amp; Speed HQ</h1>
+      </div>
+      <div class="header-actions">
+        <button id="btn-reset" class="icon-btn" title="Reset speed &amp; key (0)">Reset</button>
+        <button id="btn-power" class="power-btn active" title="Toggle bypass">On</button>
+      </div>
+    </header>
+
+    <div id="inactive-banner" class="banner hidden">
+      Open a YouTube video tab to control playback.
+    </div>
+    <div id="error-banner" class="banner error hidden"></div>
+
+    <main id="controls" class="controls">
+      <!-- SPEED -->
+      <section class="card">
+        <div class="row-head">
+          <span class="label">Speed</span>
+          <button id="speed-value" class="value-btn" title="Click to reset to 1.00×">1.00×</button>
+        </div>
+        <div class="slider-row">
+          <button id="speed-down" class="step-btn" title="-0.05×">−</button>
+          <input id="speed-slider" type="range" min="0.25" max="2.00" step="0.01" value="1.00" />
+          <button id="speed-up" class="step-btn" title="+0.05×">+</button>
+        </div>
+        <div class="pills" id="speed-pills">
+          <button class="pill" data-speed="0.5">0.5×</button>
+          <button class="pill" data-speed="0.75">0.75×</button>
+          <button class="pill" data-speed="0.85">0.85×</button>
+          <button class="pill" data-speed="1">1.0×</button>
+          <button class="pill" data-speed="1.25">1.25×</button>
+        </div>
+      </section>
+
+      <!-- KEY SHIFT -->
+      <section class="card">
+        <div class="row-head">
+          <span class="label">Key Shift</span>
+          <button id="pitch-value" class="value-btn" title="Click to reset to 0 st">0 st</button>
+        </div>
+        <div class="slider-row">
+          <button id="pitch-down" class="step-btn" title="-1 semitone">−</button>
+          <input id="pitch-slider" type="range" min="-12" max="12" step="1" value="0" />
+          <button id="pitch-up" class="step-btn" title="+1 semitone">+</button>
+        </div>
+        <div class="cents-row">
+          <span class="sub-label">Fine</span>
+          <input id="cents-slider" type="range" min="-50" max="50" step="1" value="0" />
+          <button id="cents-value" class="cents-btn" title="Click to reset to 0¢">0¢</button>
+        </div>
+      </section>
+
+      <!-- PRESETS (LAST 3, LRU) -->
+      <section class="card presets-card">
+        <div class="row-head">
+          <span class="label">Presets <span class="label-hint">(last 3)</span></span>
+          <button id="btn-save-preset" class="save-preset-btn" title="Save current speed &amp; key as a preset">+ Save</button>
+        </div>
+        <div id="presets-list" class="presets-list"></div>
+      </section>
+
+      <!-- AUDIO QUALITY & CONTINUITY OPTIONS -->
+      <section class="quality-bar">
+        <div class="segmented" role="group" aria-label="DSP Engine">
+          <button id="eng-r3" class="seg-btn active" data-engine="rubberband-r3" title="Rubber Band R3 Finer: 0.15¢ pitch accuracy, crisp transients, ~53ms latency">R3 Finer</button>
+          <button id="eng-ss" class="seg-btn" data-engine="signalsmith" title="Signalsmith Stretch 120ms: ultra-smooth vocals/acoustic, ~120ms latency">Signalsmith</button>
+        </div>
+        <label class="toggle-chip" title="Preserve original vocal timbre when shifting key">
+          <input id="chk-formant" type="checkbox" checked />
+          <span>Formant</span>
+        </label>
+      </section>
+
+      <label class="persist-row" title="Keep the current speed and key when YouTube moves to the next video instead of resetting">
+        <input id="chk-persist" type="checkbox" />
+        <span>Keep settings on next song</span>
+      </label>
+    </main>
+
+    <footer class="footer">
+      <span id="telemetry">Bypass · 0 ms</span>
+    </footer>
+  </div>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+{
+  "manifest_version": 3,
+  "name": "YouTube Pitch & Speed HQ",
+  "version": "1.0.0",
+  "description": "High-fidelity real-time speed and key shift for YouTube using Rubber Band R3 & Signalsmith Stretch WASM.",
+  "permissions": ["storage"],
+  "host_permissions": ["https://www.youtube.com/*"],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "YouTube Pitch & Speed HQ",
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png"
+    }
+  },
+  "background": {
+    "service_worker": "background/sw.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.youtube.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "worklet/signalsmith-core.js",
+        "worklet/processor.js",
+        "worklet/rubberband.wasm"
+      ],
+      "matches": ["https://www.youtube.com/*"]
+    }
+  ],
+  "commands": {
+    "pitch-up": {
+      "description": "Raise key by 1 semitone"
+    },
+    "pitch-down": {
+      "description": "Lower key by 1 semitone"
+    },
+    "speed-up": {
+      "description": "Increase speed by 5%"
+    },
+    "speed-down": {
+      "description": "Decrease speed by 5%"
+    },
+    "toggle-bypass": {
+      "description": "Toggle bypass on/off"
+    }
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'"
+  }
+}
