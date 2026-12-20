@@ -6,6 +6,39 @@ High-fidelity real-time speed (=0.25×–2.00×=) and key shift (=±12= semitone
 #+ATTR_HTML: :alt YouTube Pitch & Speed HQ extension popup :width 312
 [[file:docs/screenshot.png]]
 
+* Installation
+
+Because this extension is not on the Chrome Web Store, you load it once into Chrome from a local folder. You can either download the prebuilt release directly or ask an AI agent to set it up for you.
+
+** Option 1: Download the prebuilt release (easiest)
+
+1. Open the [[https://github.com/conornash/youtube-pitch-speed/releases/latest][Releases page]] and download =youtube-pitch-speed-v*.zip= under *Assets*.
+2. Unzip the file and move the unzipped =youtube-pitch-speed= folder somewhere permanent (for example, your =Documents= folder) — don't leave it in a temporary folder, because Chrome reads the extension from that folder.
+3. Follow *Load it into Chrome* below.
+
+** Option 2: Guide your AI agent to install or build it
+
+Copy and paste this message to your AI agent (such as Claude Code, Codex, Cursor, etc.):
+
+#+begin_src text
+Please install the Chrome extension from https://github.com/conornash/youtube-pitch-speed:
+1. Either download and unzip the latest release zip from https://github.com/conornash/youtube-pitch-speed/releases/latest into a permanent folder (for example, ~/Documents/youtube-pitch-speed), OR clone the repo there, make sure Node.js (v20+) and Bun are installed, and run `npm install`, `npm run build`, and `npm test`.
+2. Make sure the folder stays on disk (don't put it in a temp directory, because Chrome loads unpacked extensions directly from that folder).
+3. Tell me the exact folder path containing `manifest.json` so I can select it in Chrome's "Load unpacked" dialog.
+#+end_src
+
+** Load it into Chrome
+
+Once you have the unpacked folder (either the unzipped =youtube-pitch-speed= folder from the release, or =dist/= if built from source):
+
+1. Open Google Chrome (or Brave, Edge, or Arc) and go to =chrome://extensions= in the address bar.
+2. Turn on *Developer mode* using the toggle in the top-right corner.
+3. Click *Load unpacked* (top-left) and select that folder (the one containing =manifest.json=).
+4. (Optional) Click the puzzle-piece icon in Chrome's toolbar and pin *YouTube Pitch & Speed HQ* so it's easy to reach.
+5. Open (or refresh) any YouTube video and click the extension icon in the toolbar.
+
+*Note:* Keep the folder where it is — Chrome runs the extension directly from it. To update later, replace the folder with the new release (or ask your agent to pull and run =npm run build=), then click the refresh icon on the extension card at =chrome://extensions=.
+
 * Features
 
 - *Dual spectral WASM engines (switchable live):*
