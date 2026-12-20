@@ -1,7 +1,8 @@
 {
   "name": "youtube-pitch-speed",
   "version": "1.0.0",
-  "description": "",
+  "description": "High-fidelity real-time speed and key shift for YouTube using Rubber Band R3 & Signalsmith Stretch WASM.",
+  "license": "GPL-2.0-or-later",
   "main": "index.js",
   "type": "module",
   "scripts": {

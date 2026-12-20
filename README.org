@@ -1,0 +1,56 @@
+#+TITLE: YouTube Pitch & Speed HQ
+#+OPTIONS: toc:nil
+
+High-fidelity real-time speed (=0.25×–2.00×=) and key shift (=±12= semitones, =±50= cents) Chrome extension for YouTube, powered by Rubber Band R3 and Signalsmith Stretch WebAssembly DSP engines.
+
+#+ATTR_HTML: :alt YouTube Pitch & Speed HQ extension popup :width 312
+[[file:docs/screenshot.png]]
+
+* Features
+
+- *Dual spectral WASM engines (switchable live):*
+  - *Rubber Band Library v3 (=R3 Finer=, default):* Multi-resolution 3-band phase vocoder with stereo phase-locking (=ChannelsTogether=), =0.03–0.22= cents measured pitch accuracy, crisp transients, and =~53 ms= latency.
+  - *Signalsmith Stretch 1.3.2 (=presetDefault=):* Frequency-domain stretcher with =46–51 dB= tonal SNR and =0.01–0.33= semitone formant tracking (=~120 ms= latency).
+- *One-pass pipeline (zero double-stretching):* Sets =<video>.preservesPitch = false= and =<video>.playbackRate = speed= so Chrome performs a plain resample with zero WSOLA artifacts, then runs a single spectral pass at pitch ratio =2^(semitones/12) / speed= with exact formant-scale calibration (=1 / targetPitchRatio= for R3; =-12·log2(speed)= with compensation for Signalsmith).
+- *Formant preservation:* Preserves natural vocal timbre when transposing; automatically bypassed on pure speed changes where natural formants are already preserved without cepstral coloration.
+- *Direct float32 PCM tap:* Connects directly to YouTube's =<video>= via =MediaElementAudioSourceNode= at native hardware sample rate (=48 kHz=), avoiding =tabCapture= WebRTC/MediaStream resampling and keeping =0 ms= bit-exact dry bypass when inactive or during ads.
+- *Transparent lookahead peak limiter (=−0.3 dBFS=, =5 ms= lookahead):* Catches phase-vocoder inter-harmonic peak overshoots (=+1= to =+3 dBFS=) without digital clipping while staying at unity gain (=1.0=) below ceiling.
+- *LRU presets & continuity:* Save and recall your last 3 speed/key/formant presets, remember settings per video, or enable *Keep settings on next song* to carry settings across YouTube navigation.
+
+* Why It Sounds Cleaner Than Legacy Pitch Extensions
+
+Many browser pitch/speed extensions rely on time-domain WSOLA (such as SoundTouchJS), which introduces metallic grain-repeat echo on sustained notes and smears vocals and guitars. By combining plain browser resampling with a single WebAssembly phase-vocoder pass and a lookahead peak limiter, YouTube Pitch & Speed HQ avoids double-stretching and WSOLA grain artifacts.
+
+* Build & Install (Unpacked in Chrome)
+
+*Prerequisites:* [[https://nodejs.org/][Node.js]] (v20+) and [[https://bun.sh/][Bun]] (used by =build.mjs= to bundle the extension scripts).
+
+#+begin_src sh
+npm install
+npm run build
+npm test
+npm run bench
+#+end_src
+
+1. Open =chrome://extensions= in Chrome.
+2. Enable *Developer mode* (top right).
+3. Click *Load unpacked* and select the generated =dist/= directory in this repository.
+4. Open (or refresh) any =https://www.youtube.com/watch?v=...= video and click the toolbar icon.
+
+* Keyboard Shortcuts
+
+- *Global hotkeys:* Assign shortcuts at =chrome://extensions/shortcuts= for pitch =±1= semitone, speed =±5%=, and toggle bypass.
+- *While the popup is focused:*
+  - =↑= / =+= / ~=~ : raise key by 1 semitone
+  - =↓= / =-= : lower key by 1 semitone
+  - =[= / =]= : adjust speed by =±5%=
+  - =0= : reset speed and key
+
+* License
+
+This repository's original source code is licensed under the *GNU General Public License v2.0 or later* (=GPL-2.0-or-later=); see [[file:LICENSE][LICENSE]] for the full license text.
+
+** Third-party dependency licensing
+
+- =rubberband-wasm= (v3.3.0) declares =GPLv2= without an "or any later version" clause (=GPL-2.0-only=), even though upstream [[https://breakfastquay.com/rubberband/license.html][Rubber Band Library]] is =GPL-2.0-or-later=. Because =GPL-2.0-only= is incompatible with GPLv3 and AGPLv3, distributed builds bundling =rubberband-wasm='s =rubberband.wasm= must be redistributed under *GPL-2.0-only* as a whole.
+- =signalsmith-stretch= (v1.3.2) is licensed under the *MIT License*.
